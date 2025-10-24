@@ -47,12 +47,14 @@ def clear_cache():
 
 def _delete_compiled_python_files():
     """Remove files with a 'pyc' extension."""
-    for path, _, files in os.walk(os.getcwd()):
-        for fname in [f for f in files if os.path.splitext(f)[1] == ".pyc"]:
-            try:
-                os.remove(os.path.join(path, fname))
-            except OSError:
-                pass
+    for root, dirs, files in os.walk(proselint_path):
+        for file in files:
+            if file.endswith('.pyc'):
+                filepath = os.path.join(root, file)
+                try:
+                    os.remove(filepath)
+                except OSError:
+                    pass
 
 
 def _delete_cache():
